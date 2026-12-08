@@ -10,6 +10,28 @@ import config as cfg
 import urllib.request
 from config import COLOR_YELLOW, COLOR_GREEN, COLOR_RESET
 
+def progress(total, chunk, downloaded):
+    downloaded += len(chunk)
+
+    nisba = min(downloaded * 100 / total, 100) if total > 0 else 0
+
+    bar_length = 20
+    filled = int(bar_length * nisba / 100)
+
+    bar = "#" * filled + "-" * (bar_length - filled)
+
+    print(
+        f"\r\033[K[{bar}] {nisba:.1f}% "
+        f"[{downloaded / 1000/1000:.2f}/"
+        f"{total / 1000/1000:.2f}] MB"
+        if total > 0 else
+        f"\r\033[K[{bar}] {downloaded / 1000/1000:.2f} MB",
+        end="",
+        flush=True
+    )
+
+    return downloaded
+
 def download_surah(url, reciter, Nsurahint):
     file_path = os.path.join(os.getcwd(), f"TilawaPlayerR{reciter}S{Nsurahint}.mp3")
 
@@ -30,11 +52,9 @@ def download_surah(url, reciter, Nsurahint):
 
                 if not chunk:
                     break
-
                 file.write(chunk)
-                downloaded += len(chunk)
-                print(f"\033[F\033[KDownloaded : {downloaded / 1000 / 1000:.2f}/{total / 1000 / 1000:.2f}MB")
 
+                downloaded = progress(total, chunk, downloaded)
     os.replace(temp_path, file_path)
     print("")
     print(f"{COLOR_YELLOW}A file was downloaded to {file_path}{COLOR_RESET}")

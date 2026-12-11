@@ -21,7 +21,7 @@ from logger import log_error
 
 def surah_searsh():
     checkfound = False
-    user_action = input(f"Enter name surah for searsh : ")
+    user_action = input(f"Enter name surah for searsh or [q-Quit | r-Restart] : ")
     try :
         user_action = int(user_action)
     except ValueError :
@@ -32,6 +32,12 @@ def surah_searsh():
     elif "int" in checktype:
         print("The surah is not found")
     else :
+        if user_action.lower() == "q":
+            return "q"
+        
+        if user_action.lower() == "r":
+            return "r"
+        
         for i in range(1 , 115):
             if user_action.upper() in cfg.Names_SURAHS[i].upper() :
                 print(f"[{i}] - {cfg.Names_SURAHS[i]}")
@@ -90,19 +96,21 @@ def run():
                     print("")
             else :
                 user_action = surah_searsh()
+                break
 
 
         while True:
             user_action = user_action.strip().lower()
             if user_action == "q":
                 print("")
-                print(f"{COLOR_YELLOW}goodbye{COLOR_RESET}")
+                print(f"{COLOR_YELLOW}Thank you for using TilawaPlayer!{COLOR_RESET}")
                 running = False
                 break
 
             elif user_action == "r":
                 print("\033c" , end="")
                 break
+            
 
             else:
                 print("")

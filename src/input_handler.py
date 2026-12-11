@@ -17,22 +17,31 @@ def get_user_input():
         print("[1] Listen to the Quran online")
         print("[2] Download audio file")
         print(f"[3] Searsh surah ")
+        print(f"[4] Add Playlist")
         
     
         print("")
 
         option = input("Enter option number : ")
         print("")
+        try :
+            option = int(option)
+        except ValueError:
+            option = str(option)
+            print(f"{COLOR_RED}please , enter number option!!!{COLOR_RED}")
+            
+        
 
-        if option == "1" or option == "2" or option == "3":
+        if 1<=option<=4:
+            
             break
 
         else:
-            print(f"{COLOR_RED}Err101 : Invalid option [Please choose 1 or 2]{COLOR_RESET}")
+            print(f"{COLOR_RED}Err101 : Invalid option [Please choose 1 or 2 or 3]{COLOR_RESET}")
             print("")
 
     
-    if not option == "3":
+    if 1<=option<=2:
         print("Quran Reciters : ")
         print(cfg.reciters)
         while True :
@@ -72,6 +81,7 @@ def get_user_input():
         return option, reciter, url, Nsurahint
     else :
         return option
+    
 
 
     

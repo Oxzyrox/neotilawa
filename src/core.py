@@ -17,6 +17,7 @@ import downloader
 from logger import log_error
 
 # Functions 
+
 # Function shearsh surah
 
 def surah_searsh():
@@ -67,14 +68,20 @@ def run():
 
         input(f"Press the Enter button to start using the {cfg.appName} : ")
         print("")
+
         result = input_handler.get_user_input()
-        if len(result) == 1 :
+        
+        try :
+            checkLen = len(result)
+            if checkLen == 4:
+                option, reciter, url, Nsurahint = result
+        except TypeError :
             option = result
-        elif len(result) == 4 :
-            option, reciter, url, Nsurahint = result
+                
+        
 
         while True:
-            if option == "1":
+            if option == 1:
                     try:
                         user_action = player.play_surah(url, Nsurahint)
                         break
@@ -84,7 +91,7 @@ def run():
                         input(f"{COLOR_RED}Err201 : Streaming failed [Check your internet or Wi-Fi connection and try again]>>>{COLOR_RESET}")
                         print("")
 
-            elif option == "2":
+            elif option == 2:
                 try:
                     user_action = downloader.download_surah(url, reciter, Nsurahint)
                     break
@@ -94,8 +101,12 @@ def run():
                     print("")
                     input(f"{COLOR_RED}Err202 : Download failed [Check your internet connection, available disk space, and folder write permissions]>>>{COLOR_RESET}")
                     print("")
-            else :
+            elif option == 3 :
                 user_action = surah_searsh()
+                break
+            elif option == 4 :
+                user_action = "q"
+                print("The feature is not found , Now !!!")
                 break
 
 

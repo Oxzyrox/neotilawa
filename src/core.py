@@ -16,6 +16,34 @@ import player
 import downloader
 from logger import log_error
 
+# Functions 
+# Function shearsh surah
+
+def surah_searsh():
+    checkfound = False
+    user_action = input(f"Enter name surah for searsh : ")
+    try :
+        user_action = int(user_action)
+    except ValueError :
+        user_action = str(user_action)
+    checktype = f"{type(user_action)}"
+    if "int" in checktype and 1<=user_action<=114:
+        print(f"[{user_action}] {cfg.Names_SURAHS[user_action]}")
+    elif "int" in checktype:
+        print("The surah is not found")
+    else :
+        for i in range(1 , 115):
+            if user_action.upper() in cfg.Names_SURAHS[i].upper() :
+                print(f"[{i}] - {cfg.Names_SURAHS[i]}")
+                checkfound = True
+    
+        if not checkfound :
+            print("The surah is not found")
+    
+    user_action = str(user_action)
+    return user_action
+
+
 def run():
     running = True
 
@@ -61,14 +89,7 @@ def run():
                     input(f"{COLOR_RED}Err202 : Download failed [Check your internet connection, available disk space, and folder write permissions]>>>{COLOR_RESET}")
                     print("")
             else :
-                checkfound = False
-                user_action = input(f"Enter name surah for searsh : ")
-                for i in range(1 , 115):
-                    if user_action.upper() in cfg.Names_SURAHS[i].upper() :
-                        print(f"[{i}] - {cfg.Names_SURAHS[i]}")
-                        checkfound = True
-                if not checkfound :
-                    print("The surah is not found")
+                user_action = surah_searsh()
 
 
         while True:

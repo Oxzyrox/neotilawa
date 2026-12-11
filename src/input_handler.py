@@ -17,6 +17,7 @@ def get_user_input():
         print("[1] Listen to the Quran online")
         print("[2] Download audio file")
         print(f"[3] Searsh surah ")
+        
     
         print("")
 

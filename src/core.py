@@ -33,8 +33,11 @@ def run():
 
         input(f"Press the Enter button to start using the {cfg.appName} : ")
         print("")
-
-        option, reciter, url, Nsurahint = input_handler.get_user_input()
+        result = input_handler.get_user_input()
+        if len(result) == 1 :
+            option = result
+        elif len(result) == 4 :
+            option, reciter, url, Nsurahint = result
 
         while True:
             if option == "1":
@@ -47,7 +50,7 @@ def run():
                         input(f"{COLOR_RED}Err201 : Streaming failed [Check your internet or Wi-Fi connection and try again]>>>{COLOR_RESET}")
                         print("")
 
-            else:
+            elif option == "2":
                 try:
                     user_action = downloader.download_surah(url, reciter, Nsurahint)
                     break
@@ -57,6 +60,16 @@ def run():
                     print("")
                     input(f"{COLOR_RED}Err202 : Download failed [Check your internet connection, available disk space, and folder write permissions]>>>{COLOR_RESET}")
                     print("")
+            else :
+                checkfound = False
+                user_action = input(f"Enter name surah for searsh : ")
+                for i in range(1 , 115):
+                    if user_action.upper() in cfg.Names_SURAHS[i].upper() :
+                        print(f"[{i}] - {cfg.Names_SURAHS[i]}")
+                        checkfound = True
+                if not checkfound :
+                    print("The surah is not found")
+
 
         while True:
             user_action = user_action.strip().lower()

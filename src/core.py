@@ -32,6 +32,15 @@ def surah_searsh():
         print(f"[{user_action}] {cfg.Names_SURAHS[user_action]}")
     elif "int" in checktype:
         print("The surah is not found")
+
+    elif "str" in checktype: 
+        for i in range(1 , 115):
+            if user_action.upper() in cfg.Names_SURAHS[i].upper() :
+                print(f"[{i}] - {cfg.Names_SURAHS[i]}")
+                checkfound = True
+            
+        if not checkfound :
+            print("The surah is not found")
     else :
         if user_action.lower() == "q":
             return "q"
@@ -39,13 +48,7 @@ def surah_searsh():
         if user_action.lower() == "r":
             return "r"
         
-        for i in range(1 , 115):
-            if user_action.upper() in cfg.Names_SURAHS[i].upper() :
-                print(f"[{i}] - {cfg.Names_SURAHS[i]}")
-                checkfound = True
-    
-        if not checkfound :
-            print("The surah is not found")
+        
     
     user_action = str(user_action)
     return user_action
@@ -102,7 +105,10 @@ def run():
                     input(f"{COLOR_RED}Err202 : Download failed [Check your internet connection, available disk space, and folder write permissions]>>>{COLOR_RESET}")
                     print("")
             elif option == 3 :
-                user_action = surah_searsh()
+                while True :
+                    user_action = surah_searsh()
+                    if user_action.strip().lower() == "q" or user_action.strip().lower() == "r":
+                        break
                 break
             elif option == 4 :
                 user_action = "q"

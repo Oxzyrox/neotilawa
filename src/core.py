@@ -69,8 +69,7 @@ def run():
         print(f"{COLOR_YELLOW}Welcome to the {cfg.appName} app{COLOR_RESET}")
         print("")
 
-        input(f"Press the Enter button to start using the {cfg.appName} : ")
-        print("")
+       
 
         result = input_handler.get_user_input()
         
